@@ -10,6 +10,8 @@ let directionY = 1;
 let nextDirectionX = 0;
 let nextDirectionY = 1;
 
+let gameOver = false;
+
 //cell variables
 const cellSize = 25;
 const columns = canvas.width / cellSize;
@@ -34,7 +36,7 @@ function gameLoop(timestamp) {
     
     accumulatedTime += frameTime;
     
-    if (accumulatedTime >= tickInterval) { 
+    if (accumulatedTime >= tickInterval && !gameOver) { 
         accumulatedTime -= tickInterval; 
 
         directionX = nextDirectionX; // Update the current direction to the next direction
@@ -47,13 +49,13 @@ function gameLoop(timestamp) {
        
         // Check if the square has gone out of bounds and reverse direction if necessary
         if (nextColumn > columns - 1 || nextColumn < 0 || nextRow > rows - 1 || nextRow < 0) {
-            nextDirectionX *= -1; 
-            nextDirectionY *= -1; 
+            gameOver = true;
         }
         else{
            snake.unshift({ x: nextColumn, y: nextRow }); // Add new head position to the snake
            snake.pop(); // Remove the last segment of the snake to maintain its length
         }
+
     }
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -73,6 +75,9 @@ function gameLoop(timestamp) {
 }
 
 addEventListener("keydown", (e) => {
+
+    if (gameOver) return; // Ignore input if the game is over
+
     switch(e.key) {
         case "ArrowUp":
             if (directionY === 1) break; // Prevent reversing direction

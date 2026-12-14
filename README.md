@@ -4,7 +4,7 @@ A browser-based Snake game built with vanilla JavaScript and the HTML Canvas API
 
 ## Status
 
-🚧 In progress. Currently on Milestone 2.
+🚧 In progress. Currently on Milestone 3.
 
 ## Milestones
 
