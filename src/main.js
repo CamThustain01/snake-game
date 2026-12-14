@@ -17,7 +17,7 @@ const cellSize = 25;
 const columns = canvas.width / cellSize;
 const rows = canvas.height / cellSize;
 
-const snake = [{ x: 8, y: 8 }, { x: 8, y: 7 }, { x: 8, y: 6 }]; // head first
+const snake = [{ x: 8, y: 8 }, { x: 8, y: 7 }, { x: 8, y: 6 }, { x: 8, y: 5 }, { x: 8, y: 4 }, { x: 8, y: 3 }]; // head first
 
 
 let previousTimestamp = null;    // Variable to store the timestamp of the previous frame                                     
@@ -45,10 +45,11 @@ function gameLoop(timestamp) {
         const head = snake[0];
         const nextColumn = head.x + directionX;
         const nextRow = head.y + directionY;
-
+        
+        const hitSelf = snake.some(segment => segment.x === nextColumn && segment.y === nextRow);
        
         // Check if the square has gone out of bounds and reverse direction if necessary
-        if (nextColumn > columns - 1 || nextColumn < 0 || nextRow > rows - 1 || nextRow < 0) {
+        if (nextColumn > columns - 1 || nextColumn < 0 || nextRow > rows - 1 || nextRow < 0 || hitSelf) {
             gameOver = true;
         }
         else{
