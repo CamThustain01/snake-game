@@ -15,6 +15,9 @@ const cellSize = 25;
 const columns = canvas.width / cellSize;
 const rows = canvas.height / cellSize;
 
+const snake = [{ x: 8, y: 8 }, { x: 8, y: 7 }, { x: 8, y: 6 }]; // head first
+
+
 let previousTimestamp = null;    // Variable to store the timestamp of the previous frame                                     
 let accumulatedTime = 0;                   
 let tickInterval = 500;
@@ -33,27 +36,38 @@ function gameLoop(timestamp) {
     
     if (accumulatedTime >= tickInterval) { 
         accumulatedTime -= tickInterval; 
+
         directionX = nextDirectionX; // Update the current direction to the next direction
         directionY = nextDirectionY; // Update the current direction to the next direction
 
-        const nextColumn = column + directionX; // Calculate the next column position based on the current direction
-        const nextRow = row + directionY; // Calculate the next row position based on the current direction
+        const head = snake[0];
+        const nextColumn = head.x + directionX;
+        const nextRow = head.y + directionY;
+
        
         // Check if the square has gone out of bounds and reverse direction if necessary
         if (nextColumn > columns - 1 || nextColumn < 0 || nextRow > rows - 1 || nextRow < 0) {
-            directionX *= -1; 
-            directionY *= -1; 
+            nextDirectionX *= -1; 
+            nextDirectionY *= -1; 
         }
         else{
-            column = nextColumn; // Update the column position
-            row = nextRow; // Update the row position
+           snake.unshift({ x: nextColumn, y: nextRow }); // Add new head position to the snake
+           snake.pop(); // Remove the last segment of the snake to maintain its length
         }
     }
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = "blue";
-    ctx.fillRect(column * cellSize, row * cellSize, cellSize, cellSize);
+
+    for (const segment of snake) {
+        if (segment === snake[0]) {
+            ctx.fillStyle = "red"; // Change color for the head
+        } else {
+            ctx.fillStyle = "blue"; // Change color for the body
+        }
+
+        ctx.fillRect(segment.x * cellSize, segment.y * cellSize, cellSize, cellSize);
+    }
 
     requestAnimationFrame(gameLoop);
 }
